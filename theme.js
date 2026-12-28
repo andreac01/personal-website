@@ -35,7 +35,7 @@
       bg.style.left = '0';
       bg.style.right = '0';
       bg.style.height = '120vh';
-      bg.style.zIndex = '-1';
+      bg.style.zIndex = '0';
       bg.style.pointerEvents = 'none';
       bg.style.backgroundSize = 'cover';
       bg.style.backgroundPosition = 'center top';
@@ -50,8 +50,10 @@
     const bg = getParallaxEl();
     if (!bg) return;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    bg.style.height = maxScroll > 0 ? '120vh' : '100vh';
     const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 1;
-    bg.style.transform = `translate3d(0, -${(progress * 20).toFixed(2)}vh, 0)`;
+    bg.style.backgroundPosition = `center ${(progress * 85).toFixed(2)}%`;
+    bg.style.transform = maxScroll > 0 ? `translate3d(0, -${(progress * 20).toFixed(2)}vh, 0)` : 'translate3d(0, 0, 0)';
   }
 
   function setBackground() {
