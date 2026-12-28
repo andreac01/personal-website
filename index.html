@@ -21,13 +21,13 @@
 		</nav>
 	</div>
 </header>
-  <main style="width: 55%;">
+  <main class="main-home">
 
 	<div class="card-div">
 	<section class="hero" aria-labelledby="hero-title">
 		<h1 id="hero-title"><span class="typing" id="whoami">Hi — I'm Andrea Cerutti</span></h1>
-		<p class="is-hidden" style="color:var(--fg-muted); max-width:65vw;">
-			MSc Computer Science (AI) · Deep Learning · Mechanistic Interpretability · Robotics · Linux tinkerer<br></br>
+		<p class="is-hidden" style="color:var(--fg-muted); max-width:65ch;">
+			MSc Computer Science (AI) · Deep Learning · Mechanistic Interpretability · Robotics · Linux tinkerer<br>
 			I enjoy digging into the challenges, starting from the low level code to deploying user-friendly visualizations, all this while building a deeper understanding of the topic along the journey.
 		</p>
 	</section>
@@ -35,16 +35,14 @@
 		<a href="about.html" class="card-link">
 			<article class="card hidden">
 			<h3>🤷‍♂️ About Page</h3>
-			<p>A more complete about page presenting myself, my background and interests.
-				<br></br>
-			</p>
+			<p>A more complete about page presenting myself, my background and interests.</p>
 			</article>
 		</a>	
 
 		<a href="interpretability.html" class="card-link">
 			<article class="card hidden">
 			<h3>🔬 Mechanistic Interpretability</h3>
-			<p>Developing methods to better understand large language models.<br></br><br></p>
+			<p>Developing methods to better understand large language models.</p>
 			</article>
 		</a>
 
@@ -54,9 +52,7 @@
 			<p>From deep learning to real-time ENG classification for peripheral nerve signals on implantable divices.</p>
 			</article>
 		</a>
-	</section>
 
-	<section class="features" aria-label="Highlights">
 		<a href="https://poul.org/" class="card-link">
 			<article class="card hidden">
 			<h3>💻 FOSS & Hardware</h3>
@@ -64,7 +60,7 @@
 			</article>
 		</a>
 
-		<a href="https://fieldrobot.nl/event/index.php/2023/06/16/the-final-results-of-the-field-robot-event-2023-for-all-5-tasks-and-the-overall-standings-are-known/" class="card-link">
+		<a href="https://www.fieldrobotevent.eu/" class="card-link">
 			<article class="card hidden">
 			<h3>🤖 Robotics</h3>
 			<p>Hands on experience on agricultural autonomous robots, taking part to the 2023 Field Robot Event.</p>
@@ -73,10 +69,11 @@
 		<a href="https://path-visualizer.ceru-sh.site" class="card-link">
 			<article class="card hidden">
 			<h3>🔍 Transformer Path Visualizer</h3>
-			<p>Cool interactive tool for visualizing the most relevant computational paths in transformer models.<br></br></p>
+			<p>Cool interactive tool for visualizing the most relevant computational paths in transformer models.</p>
 			</article>
 		</a>	
 	</section>
+	</div>
   </main>
 
   <footer>
@@ -86,7 +83,6 @@
 	  <a href="https://github.com/andreac01" title="GitHub" target="_blank" rel="noopener"><img src="icons/github.png" alt="github"></a>
 	  <a href="https://www.linkedin.com/in/andrea-cerutti-719474271/" title="LinkedIn" target="_blank" rel="noopener"><img src="icons/linkedin.png" alt="linkedin"></a>
 	</div>
-	<div style="color:var(--fg-muted);font-size:.9rem;">&copy; 2025 Andrea Cerutti</div>
   </footer>
 </body>
 </html>
@@ -171,25 +167,33 @@
 		el.style.display = window.innerWidth <= 700 ? 'none' : '';
 	});
 	});
-	// Theme toggle logic with persistence
+	// Theme toggle logic with System default (system -> dark -> light)
 	const toggleBtn = document.getElementById('theme-toggle');
 	const lightClass = 'light-mode';
-	function setTheme(dark) {
-		document.documentElement.classList.toggle(lightClass, dark);
-		toggleBtn.textContent = dark ? '☀️' : '🌙';
-		localStorage.setItem('theme', dark ? 'dark' : 'light');
+	const systemMedia = window.matchMedia('(prefers-color-scheme: dark)');
+	const themeIcons = { system: '💻', dark: '🌙', light: '☀️' };
+	const themeOrder = ['system', 'dark', 'light'];
+
+	function applyTheme(mode) {
+		const isLight = mode === 'light' || (mode === 'system' && !systemMedia.matches);
+		document.documentElement.classList.toggle(lightClass, isLight);
+		toggleBtn.textContent = themeIcons[mode] || '💻';
+		toggleBtn.title = `Theme: ${mode}`;
+		localStorage.setItem('theme', mode);
 	}
-	toggleBtn.onclick = () => setTheme(!document.documentElement.classList.contains(lightClass));
-	// On load, set theme from localStorage or browser preference
-	const savedTheme = localStorage.getItem('theme');
-	if (savedTheme === 'light') {
-		setTheme(false);
-	} else if (savedTheme === 'dark') {
-		setTheme(true);
-	} else {
-		const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-		setTheme(!prefersDark);
-	}
+
+	let currentTheme = localStorage.getItem('theme');
+	if (!themeOrder.includes(currentTheme)) currentTheme = 'system';
+	applyTheme(currentTheme);
+
+	toggleBtn.onclick = () => {
+		const next = themeOrder[(themeOrder.indexOf(currentTheme) + 1) % themeOrder.length];
+		currentTheme = next;
+		applyTheme(currentTheme);
+	};
+	systemMedia.addEventListener('change', () => {
+		if (currentTheme === 'system') applyTheme('system');
+	});
 	  // Set background image based on theme
 	function setBackground() {
 		const body = document.getElementById('main-body');
