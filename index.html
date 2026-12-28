@@ -8,7 +8,7 @@
 </head>
 <body id="main-body">
 <header style="display: flex; align-items: center; justify-content: space-between;">
-	<h1 class="logo">Andrea Cerutti</h1>
+	<h1 class="logo"><a href="index.html">Andrea Cerutti</a></h1>
 	<div style="display: flex; align-items: center; gap: 1.5rem;">
 		<button id="theme-toggle" aria-label="Toggle Dark/Light Mode" style="background: transparent; border: none; cursor: pointer;">🌙</button>
 		<nav>
@@ -38,7 +38,12 @@
 			<p>A more complete about page presenting myself, my background and interests.</p>
 			</article>
 		</a>	
-
+		<a href="https://www.reply.com/machine-learning-reply/it" class="card-link" target="_blank" rel="noopener noreferrer">
+			<article class="card hidden">
+			<h3>💼 Machine Learning Reply</h3>
+			<p>Generative AI consulting on agentic workflows, chatbots, RAG, and multi-agent platforms.</p>
+			</article>
+		</a>
 		<a href="interpretability.html" class="card-link">
 			<article class="card hidden">
 			<h3>🔬 Mechanistic Interpretability</h3>
@@ -171,7 +176,7 @@
 	const toggleBtn = document.getElementById('theme-toggle');
 	const lightClass = 'light-mode';
 	const systemMedia = window.matchMedia('(prefers-color-scheme: dark)');
-	const themeIcons = { system: '💻', dark: '🌙', light: '☀️' };
+	const themeIcons = { system: '◐', dark: '☾', light: '☀' };
 	const themeOrder = ['system', 'dark', 'light'];
 
 	function applyTheme(mode) {

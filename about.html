@@ -8,7 +8,7 @@
 </head>
 <body id="main-body">
   <header style="display: flex; align-items: center; justify-content: space-between;">
-    <h1 class="logo">Andrea Cerutti</h1>
+    <h1 class="logo"><a href="index.html">Andrea Cerutti</a></h1>
     <div style="display: flex; align-items: center; gap: 1.5rem;">
       <button id="theme-toggle" aria-label="Toggle Dark/Light Mode" style="background: transparent; border: none; cursor: pointer;">🌙</button>
       <nav>
@@ -48,14 +48,14 @@
       <div class="about-content">
         <h1>About</h1>
         <p>
-          Currently, living in Borgomanero (Italy) I am a MSc Computer Science (Artificial Intelligence) student at Politecnico di Milano.
-          I had an exchange at EPFL and I am a student of Alta Scuola Politecnica.
+          Currently, living in Borgomanero, Italy, I am an MSc Computer Science (Artificial Intelligence) graduate from Politecnico di Milano (with an exchange at EPFL and Alta Scuola Politecnica).
         </p>
         <p>
-          I am passionate about understanding and building Deep Learning models, tinkering with Software and playing Football.
+          I am passionate about building and understanding Deep Learning models, tinkering with software, and playing football.
         </p>
+        <h1>Industry Experience</h1>
         <p>
-          Now, finishing my MSc thesis on Mechanistic Interpretability of Large Language Models, I am looking forward to continuing my research either in this field or, more broadly, in AI.
+          Since January 2026, I have been working as a Generative AI Consultant at <a href="https://www.reply.com/machine-learning-reply/it" target="_blank" rel="noopener noreferrer">Machine Learning Reply</a>, building agentic AI solutions, from Text-to-SQL and RAG agents to multi-agent platform with standardized knowledge bases, shared model deployments, tracing, and automated evaluation.
         </p>
         <h1>Research Interests</h1>
         <p>
@@ -145,7 +145,7 @@
   const toggleBtn = document.getElementById('theme-toggle');
   const lightClass = 'light-mode';
   const systemMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeIcons = { system: '💻', dark: '🌙', light: '☀️' };
+  const themeIcons = { system: '◐', dark: '☾', light: '☀' };
   const themeOrder = ['system', 'dark', 'light'];
 
   function applyTheme(mode) {
