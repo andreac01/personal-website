@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About - Andrea Cerutti</title>
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body id="main-body">
   <header style="display: flex; align-items: center; justify-content: space-between;">
@@ -141,33 +142,6 @@
 </body>
 </html>
 <script>
-  // Theme toggle logic with System default (system -> dark -> light)
-  const toggleBtn = document.getElementById('theme-toggle');
-  const lightClass = 'light-mode';
-  const systemMedia = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeIcons = { system: '◐', dark: '☾', light: '☀' };
-  const themeOrder = ['system', 'dark', 'light'];
-
-  function applyTheme(mode) {
-    const isLight = mode === 'light' || (mode === 'system' && !systemMedia.matches);
-    document.documentElement.classList.toggle(lightClass, isLight);
-    toggleBtn.textContent = themeIcons[mode] || '💻';
-    toggleBtn.title = `Theme: ${mode}`;
-    localStorage.setItem('theme', mode);
-  }
-
-  let currentTheme = localStorage.getItem('theme');
-  if (!themeOrder.includes(currentTheme)) currentTheme = 'system';
-  applyTheme(currentTheme);
-
-  toggleBtn.onclick = () => {
-    const next = themeOrder[(themeOrder.indexOf(currentTheme) + 1) % themeOrder.length];
-    currentTheme = next;
-    applyTheme(currentTheme);
-  };
-  systemMedia.addEventListener('change', () => {
-    if (currentTheme === 'system') applyTheme('system');
-  });
   // Responsive nav: hide desktop links on small screens
   if (window.innerWidth <= 700) {
     document.querySelectorAll('.nav-desktop').forEach(el => el.style.display = 'none');
@@ -177,24 +151,4 @@
     el.style.display = window.innerWidth <= 700 ? 'none' : '';
     });
   });
-  // Set background image based on theme
-  function setBackground() {
-    const body = document.getElementById('main-body');
-    const isLight = document.documentElement.classList.contains('light-mode');
-    let imgname = 'images/bg.png';
-    if (isLight) {
-      imgname = 'images/bg-light.png';
-    }
-    body.style.backgroundImage = `url('${imgname}')`;
-    body.style.backgroundSize = "cover"; // "contain": scales image to fit, may leave empty space; "auto": default size
-    body.style.backgroundRepeat = "repeat-y"; // "repeat": tiles image; "repeat-x": tiles horizontally; "repeat-y": tiles vertically
-    body.style.backgroundPosition = "center"; // "top", "bottom", "left", "right", "center center", "50% 50%": controls image alignment
-    body.style.backgroundAttachment = "fixed"; // "scroll": moves with content; "local": scrolls with element's content
-  }
-  window.addEventListener('resize', setBackground);
-  window.addEventListener('DOMContentLoaded', setBackground);
-
-  // Listen for theme changes
-  const observer = new MutationObserver(setBackground);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 </script>
