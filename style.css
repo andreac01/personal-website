@@ -371,8 +371,9 @@ code {
 .light-mode nav a.active {
   color: var(--fg);
 }
-.light-mode .logo {
-  color: var(--accent);
+.light-mode .logo,
+.light-mode .logo a {
+  color: var(--accent2);
 }
 .light-mode .card {
   background: linear-gradient(180deg, rgba(230,238,247,0.92), rgba(194,211,228,0.85));
@@ -411,7 +412,7 @@ code {
   color: #1e2530;
 }
 .light-mode .contact img {
-  filter: invert(15%);
+  filter: invert(92%);
 }
 .light-mode .button {
   color: #ffffff !important;

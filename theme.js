@@ -25,6 +25,14 @@
     toggleBtn.title = `Theme: ${mode}`;
   }
 
+  function updateParallax() {
+    const body = document.getElementById('main-body');
+    if (!body) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 1;
+    body.style.backgroundPosition = `center ${(progress * 80).toFixed(2)}%`;
+  }
+
   function setBackground() {
     const body = document.getElementById('main-body');
     if (!body) return;
@@ -32,9 +40,9 @@
     const imgname = isLight ? 'images/bg-light.png' : 'images/bg.png';
     body.style.backgroundImage = `url('${imgname}')`;
     body.style.backgroundSize = 'cover';
-    body.style.backgroundRepeat = 'repeat-y';
-    body.style.backgroundPosition = 'center';
+    body.style.backgroundRepeat = 'no-repeat';
     body.style.backgroundAttachment = 'fixed';
+    updateParallax();
   }
 
   function applyTheme(mode, persist = true) {
@@ -78,6 +86,17 @@
       applyTheme(currentTheme, false);
     }
   });
+
+  let parallaxTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!parallaxTicking) {
+      window.requestAnimationFrame(() => {
+        updateParallax();
+        parallaxTicking = false;
+      });
+      parallaxTicking = true;
+    }
+  }, { passive: true });
 
   window.addEventListener('resize', setBackground);
 })();
