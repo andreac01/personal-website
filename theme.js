@@ -25,23 +25,41 @@
     toggleBtn.title = `Theme: ${mode}`;
   }
 
+  function getParallaxEl() {
+    let bg = document.getElementById('parallax-bg');
+    if (!bg && document.body) {
+      bg = document.createElement('div');
+      bg.id = 'parallax-bg';
+      bg.style.position = 'fixed';
+      bg.style.top = '0';
+      bg.style.left = '0';
+      bg.style.right = '0';
+      bg.style.height = '120vh';
+      bg.style.zIndex = '-1';
+      bg.style.pointerEvents = 'none';
+      bg.style.backgroundSize = 'cover';
+      bg.style.backgroundPosition = 'center top';
+      bg.style.backgroundRepeat = 'no-repeat';
+      bg.style.willChange = 'transform';
+      document.body.prepend(bg);
+    }
+    return bg;
+  }
+
   function updateParallax() {
-    const body = document.getElementById('main-body');
-    if (!body) return;
+    const bg = getParallaxEl();
+    if (!bg) return;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 1;
-    body.style.backgroundPosition = `center ${(progress * 80).toFixed(2)}%`;
+    bg.style.transform = `translate3d(0, -${(progress * 20).toFixed(2)}vh, 0)`;
   }
 
   function setBackground() {
-    const body = document.getElementById('main-body');
-    if (!body) return;
+    const bg = getParallaxEl();
+    if (!bg) return;
     const isLight = document.documentElement.classList.contains(LIGHT_CLASS);
     const imgname = isLight ? 'images/bg-light.png' : 'images/bg.png';
-    body.style.backgroundImage = `url('${imgname}')`;
-    body.style.backgroundSize = 'cover';
-    body.style.backgroundRepeat = 'no-repeat';
-    body.style.backgroundAttachment = 'fixed';
+    bg.style.backgroundImage = `url('${imgname}')`;
     updateParallax();
   }
 
